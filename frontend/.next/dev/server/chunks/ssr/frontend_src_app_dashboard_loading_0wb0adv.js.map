@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/mass0/OneDrive/Desktop/HAQMS/frontend/src/app/dashboard/loading.js"],"sourcesContent":["export default function Loading() {\n  return (\n    <div className=\"min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 p-6\">\n      <div className=\"w-16 h-16 border-4 border-teal-500/20 border-t-teal-500 rounded-full animate-spin mb-6\"></div>\n      <h2 className=\"text-xl font-bold text-slate-800 dark:text-slate-100\">Loading Dashboard</h2>\n      <p className=\"text-slate-500 dark:text-slate-400 mt-2 animate-pulse\">Synchronizing clinical records...</p>\n      \n      <div className=\"mt-8 w-full max-w-md space-y-4\">\n        <div className=\"h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-3/4 mx-auto animate-pulse\"></div>\n        <div className=\"h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-1/2 mx-auto animate-pulse\"></div>\n      </div>\n    </div>\n  );\n}\n"],"names":["Loading","className"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBACE,0PAAC;QAAIC,WAAU;;0BACb,0PAAC;gBAAIA,WAAU;;;;;;0BACf,0PAAC;gBAAGA,WAAU;0BAAuD;;;;;;0BACrE,0PAAC;gBAAEA,WAAU;0BAAwD;;;;;;0BAErE,0PAAC;gBAAIA,WAAU;;kCACb,0PAAC;wBAAIA,WAAU;;;;;;kCACf,0PAAC;wBAAIA,WAAU;;;;;;;;;;;;;;;;;;AAIvB"}}]
+}

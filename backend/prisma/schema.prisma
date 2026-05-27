@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(uuid())
+  email    String  @unique
+  password String
+  name     String
+  role     String  @default("RECEPTIONIST")
+  doctor   Doctor?
+}
+
+model Patient {
+  id             String        @id @default(uuid())
+  name           String
+  email          String?
+  phoneNumber    String
+  age            Int
+  gender         String
+  medicalHistory String?
+  createdAt      DateTime      @default(now())
+  appointments   Appointment[]
+  queueTokens    QueueToken[]
+
+  @@index([phoneNumber])
+  @@index([name])
+}
+
+model Doctor {
+  id              String        @id @default(uuid())
+  name            String
+  specialization  String
+  department      String
+  consultationFee Float
+  experience      Int
+  userId          String        @unique
+  user            User          @relation(fields: [userId], references: [id])
+  appointments    Appointment[]
+  queueTokens     QueueToken[]
+
+  @@index([specialization])
+  @@index([department])
+}
+
+model Appointment {
+  id              String   @id @default(uuid())
+  patientId       String
+  patient         Patient  @relation(fields: [patientId], references: [id])
+  doctorId        String
+  doctor          Doctor   @relation(fields: [doctorId], references: [id])
+  appointmentDate DateTime
+  reason          String
+  status          String   @default("PENDING")
+
+  @@unique([doctorId, appointmentDate])
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([appointmentDate])
+  @@index([status])
+}
+
+model QueueToken {
+  id            String   @id @default(uuid())
+  tokenNumber   Int
+  patientId     String
+  patient       Patient  @relation(fields: [patientId], references: [id])
+  doctorId      String
+  doctor        Doctor   @relation(fields: [doctorId], references: [id])
+  appointmentId String?
+  status        String   @default("WAITING")
+  createdAt     DateTime @default(now())
+
+  @@index([doctorId, createdAt])
+  @@index([patientId])
+  @@index([status])
+}
